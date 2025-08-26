@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShreeVed Physio Care</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: #0a8d8d;
+            color: #fff;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 5px 0;
+        }
+
+        /* Hero */
+        .hero {
+            background: url('./shreeved_logo.png') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+            height: 500px;
+            width: 500px;
+            margin-left: 500px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: #fff;
+            color: #0a8d8d;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: #f1f1f1;
+        }
+
+        section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #0a8d8d;
+            margin-bottom: 20px;
+        }
+
+        /* About */
+        .about p {
+            max-width: 800px;
+            margin: auto;
+            margin-bottom: 15px;
+        }
+
+        /* Services */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .service {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Doctors */
+        .doctors {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .doctor {
+            width: 250px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .doctor img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Contact */
+        .contact form {
+            max-width: 500px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact input,
+        .contact textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .contact button {
+            background: #0a8d8d;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .contact button:hover {
+            background: #086868;
+        }
+
+        footer {
+            background: #0a8d8d;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        footer a {
+            color: #fff;
+            margin: 0 10px;
+            font-size: 24px;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #dcdcdc;
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                background: #0a8d8d;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 200px;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+    </style>
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script>
+        (function () {
+            emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS Public Key
+        })();
+    </script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">ShreeVed Physio Care</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#doctors">Doctors</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <!-- <h1>Welcome to ShreeVed Physio Care</h1>
+    <p>Healing with Care & Expertise</p> -->
+        <!-- <button class="btn">Book Appointment</button> -->
+    </section>
+
+    <section class="about" id="about">
+        <h2>About Us</h2>
+        <p>At ShreeVed Physio Care, we are committed to providing top-quality physiotherapy treatments tailored to each
+            patient’s needs. Our team specializes in pain relief, injury rehabilitation, and overall wellness to help
+            you live a healthier and more active life.</p>
+    </section>
+
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="services">
+            <div class="service">
+                <h3>Physiotherapy</h3>
+                <p>Personalized sessions to restore mobility and strength.</p>
+            </div>
+            <div class="service">
+                <h3>Sports Injury Rehab</h3>
+                <p>Advanced care for athletes recovering from injuries.</p>
+            </div>
+            <div class="service">
+                <h3>Post-Surgery Care</h3>
+                <p>Comprehensive therapy for faster recovery after surgery.</p>
+            </div>
+            <div class="service">
+                <h3>Pain Management</h3>
+                <p>Effective techniques to manage chronic and acute pain.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors">
+        <h2>Our Doctors</h2>
+        <div class="doctors">
+            <div class="doctor">
+                <img src="./Snehi.jpg" alt="Doctor">
+                <h3>Dr. Snehi Mishra </h3>
+                <p>Physiotherapist (Neurology), 4+ years experience</p>
+            </div>
+            <div class="doctor">
+                <img src="./Myself.jpg" alt="Doctor">
+                <h3>Dr. Viplav</h3>
+                <p>Sports Injury Specialist</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery">
+            <img src="./Cover.jpg" alt="Clinic" height="638px">
+            <img src="./Photos2.jpg" alt="Clinic">
+            <img src="./Photos3.jpg" alt="Clinic">
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <form id="contactForm">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="text" name="phone" placeholder="Your Phone" required>
+            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <p style="margin-top:20px;">📍 Address: 214, Nagar Nigam Colony,Behind SBI Bank Agrasen Chowk, Raipur,
+            Chhattisgarh 492001, India<br>📞 Phone: +91 7069185348<br>📧 Email: snehi10597@gmail.com</p>
+        <div style="margin-top:20px;">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3790.1234567890123!2d81.633333!3d21.251389!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28e5666abcd123%3A0xabcdef1234567890!2sNagar%20Nigam%20Colony%2C%20Behind%20SBI%20Bank%2C%20Agrasen%20Chowk%2C%20Raipur%2C%20Chhattisgarh%20492001!5e0!3m2!1sen!2sin!4v1714281234567"
+                width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 ShreeVed Physio Care | All Rights Reserved</p>
+        <div style="margin-top:10px;">
+            <a href="https://facebook.com/YourPageName" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com/YourPageName" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com/YourPageName" target="_blank"><i class="fab fa-twitter"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('nav ul').classList.toggle('active');
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
+                .then(function () {
+                    alert('Message Sent Successfully!');
+                    document.getElementById('contactForm').reset();
+                }, function (error) {
+                    alert('Failed to send message. Try again later.');
+                });
+        });
+    </script>
+</body>
+
+</html>
