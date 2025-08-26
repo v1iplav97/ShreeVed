@@ -73,15 +73,23 @@
 
         /* Hero */
         .hero {
-            background: url('./shreeved_logo.png') center/cover no-repeat;
+            /* background: url('./shreeved_logo.png') center/cover no-repeat; */
             color: #fff;
-            text-align: center;
-            padding: 30px 20px;
-            height: 500px;
-            width: 500px;
-            margin-left: 500px;
+            /* text-align: center;
+            padding: 30px 20px; */
+            /* display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; */
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items:center;
+            
+           
+           
         }
-
+       
         .hero h1 {
             font-size: 2.5rem;
             margin-bottom: 10px;
@@ -267,11 +275,12 @@
         </nav>
     </header>
 
-    <section class="hero" id="home">
+    <div class="hero" id="home">
+        <img src="./shreeved_logo.png">
         <!-- <h1>Welcome to ShreeVed Physio Care</h1>
     <p>Healing with Care & Expertise</p> -->
         <!-- <button class="btn">Book Appointment</button> -->
-    </section>
+    </div>
 
     <section class="about" id="about">
         <h2>About Us</h2>
@@ -329,13 +338,13 @@
 
     <section class="contact" id="contact">
         <h2>Contact Us</h2>
-        <form id="contactForm">
+        <!-- <form id="contactForm">
             <input type="text" name="name" placeholder="Your Name" required>
             <input type="email" name="email" placeholder="Your Email" required>
             <input type="text" name="phone" placeholder="Your Phone" required>
             <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
             <button type="submit">Send Message</button>
-        </form>
+        </form> -->
         <p style="margin-top:20px;">📍 Address: 214, Nagar Nigam Colony,Behind SBI Bank Agrasen Chowk, Raipur,
             Chhattisgarh 492001, India<br>📞 Phone: +91 7069185348<br>📧 Email: snehi10597@gmail.com</p>
         <div style="margin-top:20px;">
@@ -354,7 +363,7 @@
         </div>
     </footer>
 
-    <script>
+    <!-- <script>
         function toggleMenu() {
             document.querySelector('nav ul').classList.toggle('active');
         }
@@ -369,7 +378,7 @@
                     alert('Failed to send message. Try again later.');
                 });
         });
-    </script>
+    </script> -->
 </body>
 
 </html>
